@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A modern showcase of responsive HTML5 and CSS3 website development.">
+<title>Nova Web — HTML & CSS Development</title>
+<style>
+:root{
+  --bg:#080b12;
+  --surface:#101521;
+  --surface-2:#151c2a;
+  --text:#f5f7fb;
+  --muted:#9ba7b9;
+  --line:rgba(255,255,255,.09);
+  --accent:#8ef0c7;
+  --accent-2:#7ea7ff;
+  --glow:rgba(142,240,199,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 15% 10%,rgba(126,167,255,.13),transparent 28%),
+  radial-gradient(circle at 85% 12%,rgba(142,240,199,.11),transparent 26%),
+  var(--bg);
+  color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;overflow-x:hidden
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:60px 60px;mask-image:linear-gradient(to bottom,black,transparent 80%)
+}
+.container{width:min(1160px,90%);margin:auto}
+nav{
+  height:78px;display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:5
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}
+.brand-icon{
+  width:39px;height:39px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#071019;font-weight:900;
+  box-shadow:0 0 30px var(--glow)
+}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:26px;transition:.2s}
+nav a:hover{color:var(--text)}
+.hero{
+  min-height:calc(100vh - 78px);display:grid;grid-template-columns:1.05fr .95fr;
+  gap:60px;align-items:center;padding:65px 0 90px
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(142,240,199,.2);
+  background:rgba(142,240,199,.06);color:var(--accent);border-radius:999px;
+  padding:8px 12px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+h1{
+  font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-4px;
+  margin:20px 0 24px;max-width:800px
+}
+.gradient{
+  background:linear-gradient(100deg,var(--accent),#fff 55%,var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{font-size:18px;color:var(--muted);max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:12px;
+  text-decoration:none;font-weight:800;font-size:14px;transition:.25s
+}
+.btn-primary{background:var(--accent);color:#071019}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(142,240,199,.2)}
+.btn-ghost{color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.code-card{
+  border:1px solid var(--line);background:rgba(16,21,33,.82);border-radius:24px;
+  box-shadow:0 30px 90px rgba(0,0,0,.35);overflow:hidden;transform:rotate(1deg);
+  backdrop-filter:blur(14px)
+}
+.code-top{height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;background:#344052}
+.filename{margin-left:auto;color:#68758a;font:12px ui-monospace,monospace}
+.code{padding:26px 27px;font:13px/2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c8d2df}
+.tag{color:#ff9bba}.attr{color:#9bb9ff}.value{color:#9ce8bd}.comment{color:#627086}
+.line{display:block}.indent{padding-left:22px}.indent2{padding-left:44px}
+.cursor{display:inline-block;width:7px;height:15px;background:var(--accent);vertical-align:-2px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+section{padding:100px 0}
+.section-head{max-width:700px;margin-bottom:40px}
+.kicker{color:var(--accent);font-size:12px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+h2{font-size:clamp(34px,4vw,52px);line-height:1.05;letter-spacing:-2px;margin:12px 0 14px}
+.section-head p{color:var(--muted);margin:0;font-size:16px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  padding:27px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(145deg,rgba(21,28,42,.9),rgba(12,17,27,.9));
+  transition:.3s;position:relative;overflow:hidden
+}
+.card:after{
+  content:"";position:absolute;width:120px;height:120px;border-radius:50%;
+  right:-70px;top:-70px;background:var(--glow);filter:blur(20px);opacity:0;transition:.3s
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(142,240,199,.22);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.card:hover:after{opacity:1}
+.icon{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(142,240,199,.08);border:1px solid rgba(142,240,199,.14);
+  color:var(--accent);font-weight:900;margin-bottom:20px
+}
+.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}
+.demo{
+  background:linear-gradient(180deg,transparent,rgba(126,167,255,.045),transparent)
+}
+.demo-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}
+.panel{
+  border:1px solid var(--line);border-radius:22px;background:rgba(16,21,33,.78);
+  padding:25px;backdrop-filter:blur(10px)
+}
+.stat-list{display:grid;gap:12px}
+.stat{
+  padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)
+}
+.stat strong{display:block;font-size:25px;margin-top:4px}.stat span{color:var(--muted);font-size:12px}
+.preview{min-height:330px;display:flex;align-items:center;justify-content:center}
+.browser{width:100%;border-radius:16px;overflow:hidden;background:#f5f8f6;color:#18221f;box-shadow:0 20px 45px rgba(0,0,0,.25)}
+.browser-bar{height:34px;background:#e7ece9;display:flex;align-items:center;gap:6px;padding:0 11px}
+.browser-bar .dot{background:#b8c4be;width:7px;height:7px}
+.browser-body{padding:32px}
+.fake-nav{height:9px;width:52%;background:#cbd7d1;border-radius:8px;margin-bottom:35px}
+.fake-title{font-size:27px;font-weight:800;letter-spacing:-1px;margin-bottom:9px}
+.fake-text{height:8px;width:75%;background:#dce4df;border-radius:8px;margin-bottom:8px}
+.fake-text.short{width:55%}
+.fake-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.fake-card{height:78px;border-radius:12px;background:#e4ece7;border:1px solid #d5dfd9}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{padding:23px;border-top:1px solid var(--line)}
+.step-number{color:var(--accent);font:700 13px ui-monospace,monospace}
+.step h3{font-size:16px;margin:13px 0 7px}.step p{font-size:13px;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:40px 0 55px;color:#697589;font-size:13px}
+@media(max-width:850px){
+  nav a{display:none}.hero,.demo-grid{grid-template-columns:1fr}.hero{padding-top:45px;min-height:auto}
+  .code-card{transform:none}.features{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+  h1{letter-spacing:-2.5px}.features,.process{grid-template-columns:1fr}
+  section{padding:72px 0}.hero{padding-bottom:65px}.code{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <div class="brand"><div class="brand-icon">&lt;/&gt;</div> NOVA<span style="color:#7c899b">/WEB</span></div>
+      <div>
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#process">Process</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container" style="display:contents">
+    <div>
+      <div class="eyebrow"><i></i> HTML5 · CSS3 · Responsive Design</div>
+      <h1>Websites that feel <span class="gradient">effortless.</span></h1>
+      <p>A modern frontend showcase built around clean HTML, thoughtful CSS, responsive layouts and subtle interactions — turning solid fundamentals into an attractive digital experience.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#features">Explore project ↓</a>
+        <a class="btn btn-ghost" href="#showcase">View showcase</a>
+      </div>
+    </div>
+    <div class="code-card" aria-label="HTML and CSS code preview">
+      <div class="code-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="filename">index.html</span></div>
+      <div class="code">
+        <span class="line comment">&lt;!-- A responsive experience --&gt;</span>
+        <span class="line"><span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="value">"hero"</span><span class="tag">&gt;</span></span>
+        <span class="line indent"><span class="tag">&lt;h1&gt;</span>Modern Web<span class="tag">&lt;/h1&gt;</span></span>
+        <span class="line indent"><span class="tag">&lt;p&gt;</span>Built with HTML5 &amp; CSS3<span class="tag">&lt;/p&gt;</span></span>
+        <span class="line indent"><span class="tag">&lt;button&gt;</span>Explore<span class="tag">&lt;/button&gt;</span></span>
+        <span class="line"><span class="tag">&lt;/section&gt;</span></span>
+        <br>
+        <span class="line comment">/* Responsive by design */</span>
+        <span class="line"><span class="attr">.hero</span> { <span class="value">display: grid;</span></span>
+        <span class="line indent"><span class="value">grid-template-columns: 1fr 1fr;</span></span>
+        <span class="line">}<span class="cursor"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Everything in the brief</div>
+      <h2>Six fundamentals. One polished experience.</h2>
+      <p>Every requirement from the original project description is represented below as part of the website's story.</p>
+    </div>
+    <div class="features">
+      <article class="card"><div class="icon">01</div><h3>Responsive multi-page</h3><p>Designed and developed a responsive multi-page website using modern HTML5 and CSS3 foundations.</p></article>
+      <article class="card"><div class="icon">02</div><h3>Semantic HTML</h3><p>Structured meaningful HTML content to support accessibility, clear document structure and improved SEO.</p></article>
+      <article class="card"><div class="icon">03</div><h3>Custom CSS system</h3><p>Created custom styles for layout, typography, spacing and cohesive color schemes rather than relying on generic defaults.</p></article>
+      <article class="card"><div class="icon">04</div><h3>Flexbox + Grid</h3><p>Used Flexbox and CSS Grid to build flexible, adaptive sections that respond naturally to different screen sizes.</p></article>
+      <article class="card"><div class="icon">05</div><h3>Visual enhancements</h3><p>Integrated tasteful hover effects, transitions and micro-interactions to make the interface feel alive and intuitive.</p></article>
+      <article class="card"><div class="icon">06</div><h3>Compatibility & speed</h3><p>Optimized the website for cross-browser compatibility, responsive performance and a consistent user experience.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="showcase">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Visual showcase</div>
+      <h2>A flexible layout that adapts beautifully.</h2>
+      <p>Grid-based composition, semantic sections and carefully tuned spacing create a strong visual hierarchy on both desktop and mobile.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="panel">
+        <div class="stat-list">
+          <div class="stat"><span>Technology</span><strong>HTML5 + CSS3</strong></div>
+          <div class="stat"><span>Layout systems</span><strong>Flexbox + Grid</strong></div>
+          <div class="stat"><span>Experience</span><strong>Responsive & Interactive</strong></div>
+          <div class="stat"><span>Focus</span><strong>Accessibility + SEO</strong></div>
+        </div>
+      </div>
+      <div class="panel preview">
+        <div class="browser">
+          <div class="browser-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+          <div class="browser-body">
+            <div class="fake-nav"></div>
+            <div class="fake-title">Clean by design.</div>
+            <div class="fake-text"></div><div class="fake-text short"></div>
+            <div class="fake-grid"><div class="fake-card"></div><div class="fake-card"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Build process</div>
+      <h2>From structure to polish.</h2>
+      <p>A simple development flow that keeps the experience organized, responsive and maintainable.</p>
+    </div>
+    <div class="process">
+      <div class="step"><div class="step-number">01 / STRUCTURE</div><h3>Semantic markup</h3><p>Organize the page with meaningful HTML5 elements and accessible content.</p></div>
+      <div class="step"><div class="step-number">02 / LAYOUT</div><h3>Responsive systems</h3><p>Use Grid and Flexbox to create layouts that adapt across devices.</p></div>
+      <div class="step"><div class="step-number">03 / STYLE</div><h3>Visual language</h3><p>Shape typography, colors, spacing and interactions with custom CSS.</p></div>
+      <div class="step"><div class="step-number">04 / OPTIMIZE</div><h3>Final refinement</h3><p>Check compatibility, responsiveness and performance for a smoother result.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">NOVA/WEB · Website Development (HTML & CSS) · Responsive by design.</div>
+</footer>
+</body>
+</html>
